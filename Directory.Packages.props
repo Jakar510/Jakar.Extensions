@@ -53,7 +53,7 @@
     <PackageVersion Include="Jakar.Http" Version="10.2.0" />
     <PackageVersion Include="Jakar.ErrorOr" Version="10.2.0" />
     <PackageVersion Include="Jakar.Json" Version="10.3.0" />
-    <PackageVersion Include="Jakar.Spans" Version="10.1.0" />
+    <PackageVersion Include="Jakar.Spans" Version="10.1.1" />
     <PackageVersion Include="Jakar.Extensions.Blazor" Version="9.1.0" />
     <PackageVersion Include="Jakar.Extensions.Blazor.Syncfusion" Version="9.0.0" />
     <PackageVersion Include="Jakar.Shapes" Version="9.3.0" />
