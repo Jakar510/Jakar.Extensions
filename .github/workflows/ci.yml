@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches-ignore: [ master ] # master runs CI through publish.yml
+    branches-ignore: [ master, 'release/**' ] # these run CI through publish.yml
   pull_request:
   workflow_call: # publish.yml runs this first
 

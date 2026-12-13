@@ -160,7 +160,11 @@ public static class Strings
     {
         if ( span.IsNullOrWhiteSpace() ) { return EMPTY; }
 
-        StringBuilder    builder          = new(span.Length + span.Count(' '));
+        ValueStringBuilder builder = new(stackalloc char[256]); // was a StringBuilder: no heap buffer for typical identifiers
+        builder.EnsureCapacity(span.Length + span.Count(' '));
+
+        try
+        {
         UnicodeCategory? previousCategory = null;
 
         for ( int currentIndex = 0; currentIndex < span.Length; currentIndex++ )
@@ -213,6 +217,8 @@ public static class Strings
         }
 
         return builder.ToString();
+        }
+        finally { builder.Dispose(); }
 
         static bool isSpaceOrLower( in UnicodeCategory? category ) => category is UnicodeCategory.SpaceSeparator or UnicodeCategory.LowercaseLetter;
 
